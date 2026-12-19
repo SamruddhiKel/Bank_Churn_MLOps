@@ -17,9 +17,6 @@
 3. Verify: `sha256sum data/raw/Bank_Customer_Churn_Prediction.csv` must print the hash above.
    `bank-churn inspect` and `bank-churn train` also verify it and refuse to run on a mismatch.
 
-A matching hash proves the *bytes* are the ones we recorded. It does not prove the business
-data are correct, and it does not let anyone recover the CSV.
-
 ## Column roles (actual file)
 
 | Role | Columns |
@@ -45,8 +42,7 @@ memory. The supplied file differs:
 | `RowNumber`, `Surname` | **absent** |
 | `CustomerId` | `customer_id` |
 
-Everyone (B and C included) must use the **actual** names; they are fixed in
-`configs/feature_contract.json`.
+Everyone must use the **actual** names; they are fixed in `configs/feature_contract.json`.
 
 ## Observed facts (from `reports/data_overview.json`)
 

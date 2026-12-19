@@ -1,7 +1,6 @@
 """Feature contract: the single source of truth shared by training, tests and serving.
 
-The contract answers four questions for every consumer (A: training, B: tests/drift,
-C: API): which columns exist, what type each has, what happens to nulls, and which
+The contract answers four questions for every consumer which columns exist, what type each has, what happens to nulls, and which
 class is positive. It is loaded from ``configs/feature_contract.json``.
 
 Design rule: *parsing* (strings -> numbers, blank -> null, bounds) is stateless and lives
@@ -194,9 +193,11 @@ class FeatureContract:
 
     def encode_target(self, series: pd.Series) -> pd.Series:
         """Map raw target labels to {0, 1}; unmapped labels raise."""
-        if pd.api.types.is_float_dtype(series) and series.notna().all():
+        if series.isna().all():
+            raise ContractError("Target has missing values")
+        if pd.api.types.is_float_dtype(series):
             if not (series % 1 == 0).all():
-                raise ContractError("target contains non-integer values")
+                raise ContractError("target '{self.target_column}' contains non-integer values")
             series = series.astype("int64")
         keys = series.astype("string").str.strip()
         mapped = keys.map(self.target_mapping)
