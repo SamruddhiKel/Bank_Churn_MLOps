@@ -1,8 +1,8 @@
 """Synthetic bank customers that obey the feature contract.
 
-Used for tests, CI (the real CSV is never in Git) and the stub model bundle that unblocks
-Person B and Person C. The signal is invented: models trained on it say nothing about real
-customers. The marginals roughly mimic the real file (about 20 % churn).
+Used for tests, CI (the real CSV is never in Git). 
+The signal is invented: models trained on it say nothing about real
+customers. The marginals roughly mimic the real file.
 """
 
 from __future__ import annotations
