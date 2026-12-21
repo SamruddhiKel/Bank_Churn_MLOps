@@ -131,6 +131,5 @@ def compare_reports(before: dict[str, Any], after: dict[str, Any]) -> dict[str, 
         "data_statistics_equal": before["data"] == after["data"],
         "python_equal": before["environment"]["python"] == after["environment"]["python"],
         "package_differences": pkg_diff,
-        "identical_environment": not pkg_diff
-        and before["environment"]["python"] == after["environment"]["python"],
+        "identical_environment": not pkg_diff and before["environment"]["python"] == after["environment"]["python"],
     }
