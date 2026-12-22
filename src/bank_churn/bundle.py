@@ -1,4 +1,4 @@
-"""Model bundle: the A -> C handoff (``pipeline.joblib`` + ``model_info.json``).
+"""Model bundle:  (``pipeline.joblib`` + ``model_info.json``).
 
 The bundle is self-describing: ``model_info.json`` embeds the feature contract, so a serving
 container needs only scikit-learn, pandas and joblib (no MLflow, no access to this repo).
