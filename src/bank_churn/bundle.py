@@ -120,7 +120,10 @@ def load_bundle(directory: str | Path, verify: bool = True) -> Bundle:
     for name in (PIPELINE_FILE, INFO_FILE):
         if not (d / name).exists():
             raise BundleError(f"bundle incomplete: {d / name} not found")
-    info = json.loads((d / INFO_FILE).read_text(encoding="utf-8"))
+    try:
+        info = json.loads((d / INFO_FILE).read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise BundleError(f"bundle incomplete: {d / INFO_FILE} is not valid JSON") from exc
     if info.get("schema_version") != SCHEMA_VERSION:
         raise BundleError(f"unsupported bundle schema_version {info.get('schema_version')}")
     if verify:
