@@ -54,7 +54,7 @@ Score = `pipeline.predict_proba(X)[:, list(pipeline.classes_).index(1)]`; label 
 
 ## 3. Metrics format 
 
-A does not define `/metrics`. A only asks that input statistics use the **contract column names**
+We only ask that input statistics use the **contract column names**
 and the contract's types (numeric summaries per numeric feature, category counts per categorical
 feature, share of nulls and of unknown categories), so drift code can compare to the training reference
 without a mapping table. The training reference can be rebuilt from the recorded split
@@ -84,7 +84,7 @@ decision is B's.
 
 Aliases (`churn-bank`): `candidate` = newest version awaiting a decision, `champion` = version in production.
 After a "go": `uv run bank-churn set-alias --alias champion --version N`, then
-`uv run bank-churn export-bundle --alias champion --out models/bundle` gives C the bundle for the v2 image.
+`uv run bank-churn export-bundle --alias champion --out models/bundle` gives the bundle for the v2 image.
 Until `champion` exists, "the current model" means the `candidate` alias at the time of retraining.
 
 Honest limit: the simulated drift data derive from held-out rows, so after a retrain the original test split
