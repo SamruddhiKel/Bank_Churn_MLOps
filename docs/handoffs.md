@@ -29,8 +29,8 @@ Rules every consumer can rely on:
 - Blank / whitespace-only strings are nulls; malformed non-blank numbers and out-of-range values fail.
 - An **unknown category** is accepted by the model (one-hot all zeros) but this is *not* evidence the
   prediction is reliable: it should count as drift evidence.
-- For **C (API)**: use `known_values` and the bounds to build strict request validation (HTTP 422).
-  For **B (tests/drift)**: injected drift must stay inside the bounds, or parsing rejects it.
+- For (API)**: use `known_values` and the bounds to build strict request validation (HTTP 422).
+  For tests/drift)**: injected drift must stay inside the bounds, or parsing rejects it.
 - Python users can call `FeatureContract.load(path).parse_features(df)`; non-Python users read the JSON.
 
 ## 2. Model bundle
