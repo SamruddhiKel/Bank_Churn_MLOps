@@ -39,12 +39,12 @@ def model_uri_for_alias(config: TrainConfig, alias: str) -> str:
     return f"models:/{config.registered_model_name}@{alias}"
 
 
-def get_alias_version(config: TrainConfig, alias: str):
+def get_alias_version(config: TrainConfig, alias: str) -> ModelVersion | None:
     """The ModelVersion an alias points to, or ``None`` if the alias is not set."""
     try:
         return MlflowClient().get_model_version_by_alias(config.registered_model_name, alias)
     except MlflowException as exc:
-        if "RESOURCE_DOES_NOT_EXIST" in str(exc) or "not found" in str(exc).lower():
+        if exc.error_code == "RESOURCE_DOES_NOT_EXIST":
             return None
         raise
 
@@ -84,7 +84,7 @@ def register_and_alias(
     }
 
 
-def resolve_current(config: TrainConfig):
+def resolve_current(config: TrainConfig) -> ModelVersion | None:
     """The model currently in force: ``champion`` if set, else ``candidate``, else ``None``."""
     return get_alias_version(config, config.champion_alias) or get_alias_version(
         config, config.candidate_alias

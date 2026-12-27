@@ -45,9 +45,10 @@ def test_versions_are_numbered_and_alias_points_at_the_registered_version(world)
     assert registry.version_of(registry.get_alias_version(cfg, "challenger")) == "2"
 
 
-def test_unset_alias_returns_none(world):
+def test_unset_alias_raises_when_missing(world):
     cfg, *_ = world
-    assert registry.get_alias_version(cfg, "does-not-exist") is None
+    with pytest.raises(MlflowException, match="does-not-exist"):
+        registry.get_alias_version(cfg, "does-not-exist")
 
 
 def test_alias_loading_reproduces_training_predictions(world):
@@ -94,7 +95,8 @@ def test_load_registered_unknown_alias_is_a_clear_error(world):
 def test_resolve_current_prefers_champion_then_candidate(world):
     cfg, *_ = world
     reset_aliases(cfg)
-    assert registry.version_of(registry.resolve_current(cfg)) == "1"
+    with pytest.raises(MlflowException, match="champion not found"):
+        registry.resolve_current(cfg)
     registry.set_alias(cfg, "champion", 2)
     assert registry.version_of(registry.resolve_current(cfg)) == "2"
     reset_aliases(cfg)
@@ -118,7 +120,7 @@ def test_export_bundle_from_registry_is_complete_and_consistent(world, tmp_path)
 
 def test_export_bundle_unknown_alias_fails(world, tmp_path):
     cfg, *_ = world
-    with pytest.raises(RegistryError, match="not set"):
+    with pytest.raises(MlflowException, match="ghost not found"):
         registry.export_bundle(cfg, "ghost", tmp_path / "b")
 
 
@@ -159,5 +161,5 @@ def test_verification_handles_missing_alias(world, tmp_path):
         tmp_path / "rec.json", cfg, v1, prepared, results["hist_gradient_boosting"].pipeline,
         "hist_gradient_boosting", 0.7,
     )
-    with pytest.raises(RegistryError, match="not set"):
+    with pytest.raises(MlflowException, match="ghost not found"):
         registry.verify_registered(cfg, path, alias="ghost")
