@@ -1,8 +1,8 @@
-# Handoffs from Person A
+# Handoffs from me
 
 Hand over by **commit + run ID + bundle**, never by "it works on my machine".
 
-## 1. Feature contract (A -> B, C)
+## 1. Feature contract
 
 Single source of truth: `configs/feature_contract.json` (version 1.0.0), loaded by
 `bank_churn.contract.FeatureContract`. The same JSON is embedded in every `model_info.json`.
@@ -33,7 +33,7 @@ Rules every consumer can rely on:
   For **B (tests/drift)**: injected drift must stay inside the bounds, or parsing rejects it.
 - Python users can call `FeatureContract.load(path).parse_features(df)`; non-Python users read the JSON.
 
-## 2. Model bundle (A -> C)
+## 2. Model bundle
 
 Two files, produced by `bank-churn export-bundle` (real, from the registry),
 `bank-churn train` (local, version `local`) or `bank-churn stub-bundle` (**synthetic**, `stub: true`):
@@ -52,7 +52,7 @@ Score = `pipeline.predict_proba(X)[:, list(pipeline.classes_).index(1)]`; label 
 
 **Start now:** `uv run bank-churn stub-bundle` creates `models/stub/` with the final format.
 
-## 3. Metrics format (C -> B) - what A needs from it
+## 3. Metrics format 
 
 A does not define `/metrics`. A only asks that input statistics use the **contract column names**
 and the contract's types (numeric summaries per numeric feature, category counts per categorical
@@ -60,7 +60,7 @@ feature, share of nulls and of unknown categories), so drift code can compare to
 without a mapping table. The training reference can be rebuilt from the recorded split
 (`bank-churn split` -> `data/processed/split_allocation.csv`, seed 42).
 
-## 4. Drift trigger (B -> A)
+## 4. Drift trigger 
 
 ```bash
 uv run bank-churn retrain --new-data path/to/recent_labelled.csv --reason drift:age
@@ -80,7 +80,7 @@ Output for the gate: `reports/retrain_report.json` (`current`/`candidate` metric
 `candidate_beats_current_on_validation`, run IDs, versions, data hashes). The delta is informational: the
 decision is B's.
 
-## 5. Promotion decision (B -> C)
+## 5. Promotion decision 
 
 Aliases (`churn-bank`): `candidate` = newest version awaiting a decision, `champion` = version in production.
 After a "go": `uv run bank-churn set-alias --alias champion --version N`, then
